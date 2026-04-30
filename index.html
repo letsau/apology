@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rija — From Asad</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rose:#b5364f;
+  --rose-soft:#f7dce3;
+  --rose-dark:#6e1a2e;
+  --cream:#fdf8f4;
+  --warm:#f9eeea;
+  --text:#2a1720;
+  --muted:#9c6e7a;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Crimson Pro',Georgia,serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* PETALS */
+.petals{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.petal{position:absolute;top:-30px;border-radius:50% 0 50% 0;opacity:0;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:0}
+  10%{opacity:.55}
+  90%{opacity:.25}
+  100%{transform:translateY(110vh) rotate(600deg) translateX(50px);opacity:0}
+}
+
+/* MUSIC PLAYER (bottom right, soft) */
+.music-btn{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  background:#fff;border:1.5px solid #f2d5dc;
+  border-radius:50px;padding:.6rem 1.2rem;
+  display:flex;align-items:center;gap:.6rem;
+  cursor:pointer;
+  box-shadow:0 4px 20px #e8889a22;
+  font-family:'Crimson Pro',serif;
+  font-size:.95rem;color:var(--rose-dark);
+  transition:background .2s,box-shadow .2s;
+  user-select:none;
+}
+.music-btn:hover{background:#fff5f7;box-shadow:0 6px 28px #e8889a33}
+.music-icon{font-size:1.1rem;animation:none}
+.music-icon.playing{animation:spin 3s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.music-label{font-size:.88rem;color:var(--muted)}
+
+/* HERO */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:3rem 1.5rem;
+  background:radial-gradient(ellipse at 50% 25%,#fde4ec 0%,#fdf8f4 65%);
+}
+.to-label{font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;animation:fadeUp .8s ease both}
+.hero-name{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(4rem,14vw,7rem);
+  font-style:italic;font-weight:600;
+  color:var(--rose-dark);line-height:1;margin-bottom:.6rem;
+  animation:fadeUp .9s ease .1s both;
+}
+.hero-heart{
+  font-size:3rem;display:block;margin:1rem 0;
+  animation:heartbeat 1.9s ease-in-out infinite,fadeUp 1s ease .2s both;
+  filter:drop-shadow(0 0 18px #e8889a70);
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  14%{transform:scale(1.18)}
+  28%{transform:scale(1)}
+  42%{transform:scale(1.12)}
+}
+.hero-sub{font-size:1.15rem;font-style:italic;color:var(--muted);max-width:480px;line-height:1.8;animation:fadeUp 1s ease .35s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  color:var(--muted);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;
+  animation:nudge 2s ease infinite;
+}
+@keyframes nudge{
+  0%,100%{transform:translateX(-50%) translateY(0)}
+  50%{transform:translateX(-50%) translateY(7px)}
+}
+
+/* RULE */
+.rule{text-align:center;color:var(--rose);font-size:1rem;letter-spacing:.6rem;padding:1.5rem 0;position:relative;z-index:1}
+
+/* CARDS */
+section{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:2rem 1.5rem}
+.card{
+  background:#fff;border:1px solid #f2d5dc;border-radius:22px;
+  padding:2.4rem 2.2rem;margin-bottom:2rem;
+  box-shadow:0 6px 36px #e8889a12;
+  opacity:0;transform:translateY(28px);
+  transition:opacity .75s ease,transform .75s ease;
+}
+.card.visible{opacity:1;transform:translateY(0)}
+.card-icon{font-size:2rem;display:block;margin-bottom:1rem}
+.card h2{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.75rem;font-style:italic;font-weight:600;
+  color:var(--rose-dark);margin-bottom:1.1rem;line-height:1.3;
+}
+.card p{font-size:1.08rem;line-height:1.95;color:#3d1f27;margin-bottom:1rem}
+.card p:last-child{margin-bottom:0}
+.pq{
+  border-left:3px solid var(--rose);
+  background:linear-gradient(135deg,#fdeaef,#fdf4f7);
+  border-radius:0 14px 14px 0;
+  padding:1.1rem 1.4rem;margin:1.2rem 0;
+  font-style:italic;font-size:1.12rem;
+  color:var(--rose-dark);line-height:1.7;
+}
+
+/* BIRTHDAY MEMORY */
+.memory{
+  background:linear-gradient(135deg,#fdeaef 0%,#fff5f8 50%,#fef0e8 100%);
+  border:1.5px solid #f0c8d4;border-radius:22px;padding:2.4rem 2.2rem;
+  margin-bottom:2rem;
+  opacity:0;transform:translateY(28px);
+  transition:opacity .75s ease,transform .75s ease;
+}
+.memory.visible{opacity:1;transform:translateY(0)}
+.memory-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+.memory-tag{
+  background:var(--rose);color:#fff;
+  font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:.3rem .85rem;border-radius:20px;font-family:'Crimson Pro',serif;
+}
+.memory h2{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:1.65rem;font-style:italic;
+  color:var(--rose-dark);margin-bottom:1rem;line-height:1.3;
+}
+.memory p{font-size:1.08rem;line-height:1.95;color:#3d1f27;margin-bottom:1rem}
+.memory p:last-child{margin-bottom:0}
+
+/* MOMENTS GRID */
+.moments{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+.moment-item{
+  background:#fff8fa;border:1px solid #f2d5dc;
+  border-radius:14px;padding:1rem 1.1rem;
+  display:flex;align-items:flex-start;gap:.7rem;
+}
+.moment-item .mi{font-size:1.4rem;flex-shrink:0}
+.moment-item p{font-size:.95rem;line-height:1.6;color:#4a2030;margin:0}
+
+/* PROMISE LIST */
+.promises{list-style:none;padding:0}
+.promises li{
+  display:flex;align-items:flex-start;gap:.9rem;
+  padding:.95rem 0;border-bottom:1px dashed #f2d8de;
+  font-size:1.05rem;line-height:1.7;color:#3d1f27;
+}
+.promises li:last-child{border-bottom:none}
+.promises .pi{font-size:1.25rem;flex-shrink:0;margin-top:2px}
+
+/* CLOSING */
+.closing{
+  position:relative;z-index:1;
+  text-align:center;padding:3rem 1.5rem 8rem;
+  max-width:600px;margin:0 auto;
+}
+.closing-heart{font-size:4rem;display:block;margin-bottom:1.5rem;animation:heartbeat 1.9s ease-in-out infinite}
+.closing h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.1rem;font-style:italic;color:var(--rose-dark);margin-bottom:1rem}
+.closing p{color:var(--muted);font-style:italic;font-size:1.05rem;line-height:1.85;margin-bottom:1rem}
+.sign{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:2.2rem;font-style:italic;
+  color:var(--rose);display:block;margin-top:1.5rem;
+  opacity:0;animation:fadeUp 1.2s ease .4s both;
+}
+
+/* BG ORBS */
+.orb{position:fixed;border-radius:50%;background:radial-gradient(circle,#fde8ed50,transparent);pointer-events:none;z-index:0}
+</style>
+</head>
+<body>
+
+<!-- AUDIO — autoplay with fallback on first interaction -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="appologysong.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating music button -->
+<div class="music-btn" id="musicBtn" onclick="toggleMusic()">
+  <span class="music-icon" id="musicIcon">🎵</span>
+  <span class="music-label" id="musicLabel">Playing for you</span>
+</div>
+
+<div class="petals" id="petals"></div>
+<div class="orb" style="width:500px;height:500px;top:-180px;right:-180px"></div>
+<div class="orb" style="width:350px;height:350px;bottom:-120px;left:-120px"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="to-label">A letter to</p>
+  <h1 class="hero-name">Rija.</h1>
+  <span class="hero-heart">💗</span>
+  <p class="hero-sub">I don't know if I deserve this page to reach you. But I needed you to know what's really in my heart — so here it is, every word of it.</p>
+  <div class="scroll-hint">↓ keep reading</div>
+</div>
+
+<div class="rule">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<section>
+
+  <div class="card" data-scroll>
+    <span class="card-icon">🤍</span>
+    <h2>Rija, I know you're hurt. And I'm not going to pretend otherwise.</h2>
+    <p>I'm not writing this to defend myself. I'm writing this because I cannot stand the idea of you believing something about me that isn't true — and even more, I cannot stand the idea of losing you over a misunderstanding I never got the chance to explain.</p>
+    <p>You mean too much. This means too much. And whatever it looks like right now, I need you to hear me — really hear me.</p>
+  </div>
+
+  <div class="memory" data-scroll>
+    <div class="memory-header">
+      <span class="memory-tag">🎂 Your birthday</span>
+    </div>
+    <h2>"Do you remember what I did for you that day?"</h2>
+    <p>I planned everything for you, Rija. Not because someone told me to. Not because I had to. Because I wanted to. Because making you feel special on your birthday was something I genuinely looked forward to — for weeks.</p>
+    <div class="moments">
+      <div class="moment-item"><span class="mi">🌹</span><p>Every detail — thought about, planned, done for you</p></div>
+      <div class="moment-item"><span class="mi">💫</span><p>I wanted that day to feel exactly how you deserved to feel</p></div>
+      <div class="moment-item"><span class="mi">🕯️</span><p>I stayed up thinking about what would make you smile</p></div>
+      <div class="moment-item"><span class="mi">🎁</span><p>None of it was for show — it was all for you, only you</p></div>
+    </div>
+    <p>A person who planned all of that — does that sound like someone who would hurt you the way you're thinking? Does that sound like someone who doesn't care?</p>
+    <div class="pq">"I did all of that because you're everything to me. That birthday was proof of how much I love you — not the other way around."</div>
+  </div>
+
+  <div class="card" data-scroll>
+    <span class="card-icon">🙏</span>
+    <h2>"I was wrong. But not in the way you think."</h2>
+    <p>I'm not going to stand here and say I was perfect. I wasn't. Whatever happened — I made mistakes. There were things I should have handled better, things I should have been clearer about. And for that, I am genuinely, truly sorry.</p>
+    <p>But this is not what it looks like, Rija. I know that's hard to believe right now. I know saying "it was a misunderstanding" sounds like an excuse. But it's the truth — and I would rather lose the argument than lose you to a lie about who I am.</p>
+    <div class="pq">"I'm not asking you to forget. I'm asking you to give me one chance — to sit with me, to listen, to ask me anything. I have nothing to hide."</div>
+  </div>
+
+  <div class="card" data-scroll>
+    <span class="card-icon">💔</span>
+    <h2>"You are not just someone I'm with. You are someone I chose — every single day."</h2>
+    <p>I don't know how to explain what you mean to me in words. But I know what life felt like before you, and I know what it feels like now — and the difference is everything.</p>
+    <p>You're the person I think about when something good happens. You're the person I want to call first. You're the reason I try harder, be better, care more. You are not replaceable. There is no one else. There never was.</p>
+    <p>The thought of you thinking I'd throw all of that away — it hurts in a way I can't describe.</p>
+  </div>
+
+  <div class="card" data-scroll>
+    <span class="card-icon">🌹</span>
+    <h2>What I promise you, Rija</h2>
+    <ul class="promises">
+      <li><span class="pi">💬</span>I will talk to you before things ever become a misunderstanding again. You will never have to guess with me.</li>
+      <li><span class="pi">🤝</span>I will be more careful — about how I act, how it looks, and how it makes you feel. Your peace matters more than anything.</li>
+      <li><span class="pi">🛡️</span>I will protect your trust like it's the most important thing I own — because it is.</li>
+      <li><span class="pi">🎂</span>Every birthday. Every ordinary Tuesday. Every hard day. I will show up for you the way I showed up that day — completely.</li>
+      <li><span class="pi">⏳</span>I will give you all the time you need. I'm not going anywhere. I will wait.</li>
+      <li><span class="pi">💗</span>I will remind you every single day that you are loved, that you are chosen, and that you are worth every effort I have.</li>
+    </ul>
+  </div>
+
+</section>
+
+<div class="closing">
+  <span class="closing-heart">💖</span>
+  <h2>All I'm asking for is one chance.</h2>
+  <p>Not to be forgiven right away. Not to go back to how things were overnight. Just a chance to show you that what you think happened — isn't who I am.</p>
+  <p>You gave me the best moments. Please don't let a misunderstanding take them away from both of us.</p>
+  <p style="color:#6e1a2e;font-size:1.1rem;font-style:normal">I love you, Rija. I'm sorry. And I mean every word on this page.</p>
+  <span class="sign">— Asad 🌹</span>
+</div>
+
+<script>
+// PETALS
+const pc = document.getElementById('petals');
+const cols = ['#e8889a','#f4aabb','#f7c8d2','#d4607a','#f0cdd5','#e07090'];
+for(let i=0;i<25;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(9+Math.random()*11)+'s';
+  p.style.animationDelay=(Math.random()*15)+'s';
+  p.style.background=cols[Math.floor(Math.random()*cols.length)];
+  p.style.width=(7+Math.random()*9)+'px';
+  p.style.height=(9+Math.random()*11)+'px';
+  p.style.transform='rotate('+Math.random()*360+'deg)';
+  p.style.borderRadius=Math.random()>.5?'50% 0 50% 0':'50%';
+  pc.appendChild(p);
+}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('[data-scroll]').forEach(el=>obs.observe(el));
+
+// AUDIO — autoplay on load, fallback to first user interaction
+const audio = document.getElementById('bgMusic');
+const musicIcon = document.getElementById('musicIcon');
+const musicLabel = document.getElementById('musicLabel');
+let playing = false;
+
+function setPlaying(state){
+  playing = state;
+  musicIcon.textContent = state ? '🎵' : '▶';
+  musicIcon.className = state ? 'music-icon playing' : 'music-icon';
+  musicLabel.textContent = state ? 'Playing for you' : 'Tap to play';
+}
+
+function toggleMusic(){
+  if(playing){ audio.pause(); setPlaying(false); }
+  else { audio.play().then(()=>setPlaying(true)).catch(()=>{}); }
+}
+
+// Try autoplay immediately
+audio.play().then(()=>{
+  setPlaying(true);
+}).catch(()=>{
+  // Browser blocked autoplay — wait for first touch/click anywhere
+  setPlaying(false);
+  const unlock = () => {
+    audio.play().then(()=>{ setPlaying(true); }).catch(()=>{});
+    document.removeEventListener('click', unlock);
+    document.removeEventListener('touchstart', unlock);
+  };
+  document.addEventListener('click', unlock);
+  document.addEventListener('touchstart', unlock);
+});
+</script>
+</body>
+</html>
